@@ -60,3 +60,20 @@ for (const extension of result.extensions) {
   assert.equal(extension.handlers.get('session_shutdown')?.length, 1);
 }
 console.log('Pi extension loader registered both lifecycle handlers; no interactive terminal session was run.');
+
+// Test the shipped quote color with Pi's actual GNU screen color detection.
+const { getTerminalColorMode, resetCapabilitiesCache } =
+  await import(new URL('node_modules/@earendil-works/pi-tui/dist/index.js', prefix));
+process.env.TERM = 'screen-256color';
+process.env.COLORTERM = 'truecolor';
+delete process.env.TMUX;
+delete process.env.PI_TRUE_COLOR;
+const themePath = fileURLToPath(new URL(`../${pkg.pi.themes[0]}`, import.meta.url));
+resetCapabilitiesCache();
+assert.equal(getTerminalColorMode(), '256color');
+assert.match(loadThemeFromPath(themePath).fg('mdQuote', 'quote'), /^\x1b\[38;5;\d+mquote/);
+process.env.PI_TRUE_COLOR = '1';
+resetCapabilitiesCache();
+assert.equal(getTerminalColorMode(), 'truecolor');
+assert.match(loadThemeFromPath(themePath).fg('mdQuote', 'quote'), /^\x1b\[38;2;254;197;233mquote/);
+console.log('Pi GNU screen: quote color uses 256 colors by default and RGB on opt-in.');

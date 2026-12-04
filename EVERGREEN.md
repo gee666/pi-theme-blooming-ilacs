@@ -32,6 +32,7 @@ Integration tests use exported SDK resource/session APIs and TUI color conversio
 
 ## Weak points
 - OSC support/reset behavior and Windows Terminal contrast settings vary by emulator.
+  GNU screen's truecolor policy governs theme rendering, not OSC forwarding.
 - A 250 ms poll follows theme names; same-name palette edits require extension reload.
 - The extension resolves only literal six-digit hex or one variable reference,
   narrower than Pi's full color grammar. Keep the shipped palette compatible.
@@ -85,6 +86,17 @@ and peer minimum. The evergreen suite passes without theme or extension changes.
 Pi fixes remapped TUI key hints and now shuts down normally on Windows Ctrl+Break.
 The extension already resets terminal colors on shutdown; the Windows Ctrl+Break
 path itself remains a manual check.
+
+## Pi 1.8.0 assessment
+Matched the validation SDK to the Pi 1.8.0 CLI and updated the tested version
+and peer minimum. SDK validation checks that the shipped quote color renders
+with 256-color ANSI under `TERM=screen-256color` despite an inherited truecolor
+hint, and with RGB on explicit opt-in. Pi's Markdown quote rendering fix needs
+no palette changes; the check verifies quote styling bytes, not Markdown layout
+or real screen behavior. Pi now emits `session_shutdown` on terminal loss without
+SIGHUP. The existing handler clears the poll and exit listener; delivery of the
+OSC reset cannot be guaranteed once the terminal is gone. The suite does not
+simulate interactive terminal loss.
 
 ## Relevant changelog topics
 Watch theme schema/tokens/color resolution, package discovery and extension loading,
