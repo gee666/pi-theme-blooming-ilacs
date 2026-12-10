@@ -98,6 +98,11 @@ SIGHUP. The existing handler clears the poll and exit listener; delivery of the
 OSC reset cannot be guaranteed once the terminal is gone. The suite does not
 simulate interactive terminal loss.
 
+## Pi 1.9.0 assessment
+Matched the validation SDK to the Pi 1.9.0 CLI and updated the tested version
+and peer minimum. No theme-specific changelog changes; the full evergreen suite
+passes without theme or extension changes.
+
 ## Relevant changelog topics
 Watch theme schema/tokens/color resolution, package discovery and extension loading,
 `session_start`/`session_shutdown` and reload ordering, UI theme/context modes,
