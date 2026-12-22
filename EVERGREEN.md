@@ -103,6 +103,15 @@ Matched the validation SDK to the Pi 1.9.0 CLI and updated the tested version
 and peer minimum. No theme-specific changelog changes; the full evergreen suite
 passes without theme or extension changes.
 
+## Pi 1.11.0 assessment
+Matched the validation SDK to the Pi 1.11.0 CLI and updated the tested version
+and peer minimum. Pi now refreshes cached colors in hidden editors and dialogs,
+after failed theme previews, and when a theme file changes during a
+`session_start` dialog. Those redraw fixes and the frame-rendering changes need
+no extension changes: it follows the active theme name and renders no UI
+components. Interactive redraws remain a manual check, and same-name palette
+edits still need an extension reload to refresh the terminal's OSC colors.
+
 ## Relevant changelog topics
 Watch theme schema/tokens/color resolution, package discovery and extension loading,
 `session_start`/`session_shutdown` and reload ordering, UI theme/context modes,
